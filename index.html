@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Levan</title>
+    <link rel="stylesheet" href="loginPage.css" />
+    <link rel="shortcut icon" href="LevanLogo.ico" type="image/x-icon" />
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+  </head>
+
+  <body>
+    <button
+      id="theme-toggle-btn"
+      onclick="toggleTheme()"
+      title="Alternar Esquema de Cores"
+      aria-label="Alternar tema"
+    >
+      &#9788;
+    </button>
+
+    <div class="container">
+      <header class="brand-row">
+        <img
+          src="LevanLogo-Sem_Fundo.png"
+          alt="Logotipo Levan"
+          class="brand-logo"
+          id="brand-logo"
+        />
+        <div class="brand-text">
+          <h1>Levan</h1>
+          <p class="subtitle">
+            Sua vaga garantida na rota de transporte mais conveniente
+          </p>
+        </div>
+      </header>
+
+      <section id="login-screen" class="screen">
+        <h2>Acesso ao Sistema</h2>
+        <div class="form-group">
+          <label for="phone">Número de Telefone</label>
+          <input type="tel" id="phone" placeholder="XX XXXXX-XXXX" required />
+        </div>
+        <button class="btn btn-primary" onclick="simularLogin()">
+          Acessar / Registrar
+        </button>
+        <button class="btn btn-accent" onclick="mostrarDriverLogin()">
+          Acesso Motorista
+        </button>
+        <p class="small-note">
+          Apenas números autorizados terão acesso. (Ambiente de teste: aprenda a
+          configurar a lista branca no script.)
+        </p>
+      </section>
+
+      <section id="main-user-screen" class="screen hidden">
+        <div class="back-button-container">
+          <button class="btn-back" onclick="showScreen('login-screen')">
+            &#8592; Voltar
+          </button>
+        </div>
+        <h2>Solicitar Rota</h2>
+
+        <div class="selection-box">
+          <h3 class="selection-title">1. Defina o Local</h3>
+
+          <div class="form-group">
+            <label for="origin-input">Origem</label>
+            <input
+              type="text"
+              id="origin-input"
+              placeholder="Rua, número, bairro..."
+              oninput="checkReservationConditions()"
+            />
+          </div>
+          <div class="form-group">
+            <label for="dest-input">Destino</label>
+            <input
+              type="text"
+              id="dest-input"
+              placeholder="Rua, número, bairro..."
+              oninput="checkReservationConditions()"
+            />
+          </div>
+
+          <h3 class="selection-title mt-20">2. Frequência da Viagem</h3>
+          <div class="frequency-tabs">
+            <div class="frequency-tab active" data-frequency="unico">
+              Viagem Única
+            </div>
+            <div class="frequency-tab" data-frequency="semanal">Semanal</div>
+          </div>
+
+          <div id="day-selection-container" class="day-tabs hidden">
+            <div class="day-tab" data-day="segunda">Segunda-Feira</div>
+            <div class="day-tab" data-day="terca">Terça-Feira</div>
+            <div class="day-tab" data-day="quarta">Quarta-Feira</div>
+            <div class="day-tab" data-day="quinta">Quinta-Feira</div>
+            <div class="day-tab" data-day="sexta">Sexta-Feira</div>
+          </div>
+
+          <div id="route-options">
+            <p id="route-message" class="reservation-message"></p>
+          </div>
+
+          <p id="reservation-message" class="reservation-message"></p>
+        </div>
+
+        <div class="main-content-buttons">
+          <button
+            id="reserve-btn"
+            class="btn btn-accent"
+            onclick="fazerReserva()"
+          >
+            Confirmar Reserva
+          </button>
+          <button class="btn btn-primary" onclick="mostrarDriverLogin()">
+            Acesso para Motoristas
+          </button>
+        </div>
+        <button class="btn btn-danger mt-10" onclick="voltarParaUserMain(true)">
+          Encerrar Sessão
+        </button>
+      </section>
+
+      <section id="reservation-details" class="screen hidden">
+        <div class="back-button-container">
+          <button class="btn-back" onclick="voltarParaUserMain()">
+            &#8592; Voltar
+          </button>
+        </div>
+        <h2>Detalhes da Reserva</h2>
+        <div class="info-box">
+          <p>📍 <strong id="reserved-origin"></strong></p>
+          <p>🏁 <strong id="reserved-destination"></strong></p>
+          <p>🚐 <strong id="reserved-van-name"></strong></p>
+          <p>📅 <strong id="reserved-days-list"></strong></p>
+          <p>⏰ <strong id="van-arrival-time">9:35 AM (Sim.)</strong></p>
+        </div>
+
+        <h3 class="selection-title mt-20">Localização da Sua Van</h3>
+        <div id="van-map-user" class="van-map-interface">
+          <p>Van Alpha - Placa: ABC-1234</p>
+          <div class="van-status-bar">
+            <div class="status-fill" style="width: 80%"></div>
+          </div>
+          <p class="status-text">🚌 Chegando em seu ponto (5 min)</p>
+        </div>
+
+        <h3>Passageiros Confirmados:</h3>
+        <ul id="passenger-list-view" class="passenger-list"></ul>
+        <button class="btn btn-danger" onclick="cancelarReserva()">
+          Cancelar Reserva
+        </button>
+      </section>
+
+      <section id="driver-login" class="screen hidden">
+        <div class="back-button-container">
+          <button class="btn-back" onclick="voltarParaUserMain()">
+            &#8592; Voltar
+          </button>
+        </div>
+        <h2>Acesso Exclusivo Motorista</h2>
+
+        <div class="form-group">
+          <label for="driver-phone">Código de Identificação</label>
+          <input
+            type="text"
+            id="driver-phone"
+            placeholder="Ex: VANALPHA101"
+            required
+          />
+        </div>
+        <button class="btn btn-primary" onclick="simularDriverLogin()">
+          Acessar Painel
+        </button>
+      </section>
+
+      <section id="driver-panel" class="screen hidden">
+        <div class="back-button-container">
+          <button class="btn-back" onclick="mostrarDriverLogin()">
+            &#8592; Voltar
+          </button>
+        </div>
+        <h2>Painel do Motorista - Rota Alpha</h2>
+        <p>Status atualizado em tempo real...</p>
+
+        <h3>Reservas Ativas:</h3>
+        <ul id="driver-passenger-list" class="passenger-list"></ul>
+
+        <div class="driver-minimal-controls">
+          <button class="btn btn-primary" onclick="simularProximaParada()">
+            Próxima Parada
+          </button>
+          <button class="btn btn-danger" onclick="simularEncerramentoRota()">
+            Encerrar Rota
+          </button>
+        </div>
+        <button class="btn btn-danger" onclick="fazerDriverPanelLogout()">
+          Encerrar Sessão
+        </button>
+      </section>
+    </div>
+
+    <div id="reservation-popup" class="custom-modal-overlay hidden">
+      <div class="custom-modal">
+        <span class="modal-status-icon">&#10004;</span>
+        <h3>Reserva Confirmada!</h3>
+        <p class="modal-detail-title">Detalhes da sua Van:</p>
+        <p>🚐 Modelo: <strong id="van-model-popup"></strong></p>
+        <p>📋 Placa: <strong id="van-plate-popup"></strong></p>
+        <p class="modal-detail-title mt-10">Embarque:</p>
+        <p>📍 Onde esperar: <strong id="van-origin-popup"></strong></p>
+        <p>⏰ Horário Previsto: <strong id="van-arrival-popup"></strong></p>
+      </div>
+    </div>
+
+    <script src="loginPage.js"></script>
+  </body>
+</html>

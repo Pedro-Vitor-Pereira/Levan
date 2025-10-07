@@ -1,0 +1,554 @@
+:root {
+  --primary-color: #583b8c;
+  --secondary-color: #f8f9fa;
+  --text-color: #212529;
+  --bg-main: #fff;
+  --bg-info: #e9ecef;
+  --accent-color: #ff9a00;
+  --danger-color: #dc3545;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --fade-duration: 200ms; /* Para transição mais rápida */
+}
+
+/* Dark mode overrides kept (inverte cores relevantes) */
+body.dark-mode {
+  --primary-color: #ff9a00; /* Cor primária inverte para o Laranja */
+  --secondary-color: #1e1e1e;
+  --text-color: #f8f9fa;
+  --bg-main: #2b2b2b;
+  --bg-info: #3c3c3c;
+  --accent-color: #583b8c; /* Cor de destaque inverte para o Roxo */
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* * NOVAS REGRAS DARK MODE: 
+ * Adaptando o estilo das abas de Frequência e Dias para o tema escuro.
+ */
+
+/* Abas de Frequência Inativas (Dark Mode) */
+body.dark-mode .frequency-tab {
+  background-color: var(--bg-info); /* Fundo mais escuro */
+  color: var(--text-color); /* Texto claro */
+  border-color: #555;
+}
+body.dark-mode .frequency-tab:hover {
+  background-color: #555;
+}
+
+/* Abas de Frequência Ativas (Dark Mode) */
+body.dark-mode .frequency-tab.active {
+  background-color: var(--primary-color); /* Laranja (primary-color no dark) */
+  color: #2b2b2b; /* Texto escuro para contraste no laranja */
+  border-color: var(--primary-color);
+}
+
+/* Abas de Dias da Semana (Dark Mode) */
+body.dark-mode .day-tab {
+  background-color: #4a4a4a;
+  color: var(--text-color);
+  border-color: #666;
+}
+body.dark-mode .day-tab:hover {
+  background-color: #555;
+}
+
+/* Abas de Dias da Semana Ativas (Dark Mode) */
+body.dark-mode .day-tab.active {
+  background-color: var(--accent-color); /* Roxo (accent-color no dark) */
+  color: #fff;
+  border-color: var(--accent-color);
+}
+
+/* Reset / tipografia */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  background-color: var(--bg-main);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 30px;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Brand header (logo + title) */
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.brand-logo {
+  width: 84px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.brand-text h1 {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 2rem;
+}
+.subtitle {
+  margin-top: 4px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Button tema */
+#theme-toggle-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s;
+}
+#theme-toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Títulos */
+h1,
+h2 {
+  text-align: left;
+}
+h2 {
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+/* Buttons e inputs (mantidos, mais formais) */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  border: none;
+}
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.btn-accent {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+.btn-danger {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+/* Adaptação dos botões para Dark Mode */
+body.dark-mode .btn-primary {
+  background-color: var(--primary-color); /* Laranja no dark mode */
+}
+body.dark-mode .btn-accent {
+  background-color: var(--accent-color); /* Roxo no dark mode */
+}
+body.dark-mode .btn-back {
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+body.dark-mode .btn-back:hover {
+  background-color: var(--primary-color);
+  color: var(--bg-main);
+}
+
+/* Estilo para o Botão Voltar (Back) */
+.back-button-container {
+  margin-bottom: 20px;
+}
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--primary-color);
+  background-color: transparent;
+  color: var(--primary-color);
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn-back:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 12px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+input[type="tel"],
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  background-color: #fff;
+  color: var(--text-color);
+}
+/* Adaptação dos inputs para Dark Mode */
+body.dark-mode input[type="tel"],
+body.dark-mode input[type="text"] {
+  background-color: #4a4a4a;
+  border-color: #666;
+  color: var(--text-color);
+}
+body.dark-mode label {
+  color: var(--text-color);
+}
+
+/* Boxes */
+.selection-box,
+.info-box,
+.van-map-interface {
+  background: var(--bg-info);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* small note */
+.small-note {
+  margin-top: 10px;
+  color: #666;
+  font-size: 0.9rem;
+}
+/* Dark mode subtitle/note color */
+body.dark-mode .subtitle,
+body.dark-mode .small-note {
+  color: #bbb;
+}
+
+/* Reservation / route cards kept (slightly more formal) */
+.route-card {
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.route-card.selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 6px 14px rgba(88, 59, 140, 0.08);
+}
+/* Adaptação das rotas para Dark Mode */
+body.dark-mode .route-card {
+  background: #3c3c3c;
+  border-color: #555;
+  color: var(--text-color);
+}
+body.dark-mode .route-card.selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 6px 14px rgba(255, 154, 0, 0.2);
+}
+
+/* Lists */
+.passenger-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+}
+
+/* Hidden util */
+.hidden {
+  display: none !important;
+}
+
+/* Fade in/out animations for screens */
+.screen {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--fade-duration) ease,
+    transform var(--fade-duration) ease;
+  will-change: opacity, transform;
+}
+.screen.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Estilos para Frequência da Viagem (Tabs) --- */
+.frequency-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+.frequency-tab {
+  flex-grow: 1;
+  text-align: center;
+  padding: 10px 15px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-weight: 600;
+  background-color: #e9ecef;
+  color: var(--text-color);
+  border: 1px solid #ced4da;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.frequency-tab:hover {
+  background-color: #dee2e6;
+}
+.frequency-tab.active {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Estilos para os Dias da Semana (Pill Buttons) --- */
+.day-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+.day-tab {
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 500;
+  background-color: #f1f3f5;
+  color: var(--text-color);
+  border: 1px solid #adb5bd;
+  transition: background-color 0.2s, color 0.2s;
+}
+.day-tab:hover {
+  background-color: #e9ecef;
+}
+.day-tab.active {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+
+/* --- ESTILOS E ANIMAÇÕES PARA O POP-UP DE CONFIRMAÇÃO --- */
+
+.custom-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Fundo semi-transparente escuro */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000; /* Garante que fique acima de tudo */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Estado visível (para o Fade In) */
+.custom-modal-overlay.visible {
+  opacity: 1;
+  visibility: visible !important; /* CORRIGIDO */
+}
+
+.custom-modal {
+  background: var(--bg-main);
+  color: var(--text-color);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  max-width: 350px;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+/* Animação: o modal cresce um pouco quando visível */
+.custom-modal-overlay.visible .custom-modal {
+  transform: scale(1);
+}
+
+.modal-status-icon {
+  font-size: 3rem;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.custom-modal h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.modal-detail-title {
+  font-weight: 600;
+  margin-top: 10px;
+  color: #555;
+  font-size: 0.9em;
+}
+
+/* Adaptação Dark Mode para o Pop-up */
+body.dark-mode .custom-modal {
+  background: var(--bg-main);
+}
+body.dark-mode .modal-detail-title {
+  color: #ccc;
+}
+
+/* --- ESTILOS ADICIONAIS PARA O PAINEL DO MOTORISTA (Driver Panel) --- */
+
+/* Estilo para cada item da lista de passageiros */
+.passenger-item {
+  display: flex;
+  flex-wrap: wrap; /* Permite que os botões quebrem a linha */
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg-info);
+}
+
+.passenger-item:last-child {
+  border-bottom: none;
+}
+
+.passenger-name {
+  font-weight: 600;
+  color: var(--text-color);
+  flex-basis: 100%; /* Ocupa a linha toda em telas pequenas */
+  margin-bottom: 8px;
+}
+
+/* Botões de Ação para o Motorista (Menores) */
+.driver-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-grow: 1; /* Permite que o bloco de botões se expanda */
+}
+
+/* Redefinindo o tamanho dos botões de ação do motorista */
+.driver-actions .btn {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0;
+  width: auto; /* Deixa o botão se ajustar ao conteúdo */
+  flex-grow: 1;
+}
+
+/* Estilos para os badges de status */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status-aboard {
+  background-color: var(--primary-color); /* Roxo no light, Laranja no dark */
+}
+
+.status-reserved {
+  background-color: var(--accent-color); /* Laranja no light, Roxo no dark */
+}
+
+/* Adaptação Dark Mode */
+body.dark-mode .passenger-item {
+  border-bottom: 1px solid #555;
+}
+
+/* --- Estilos para os Controles Minimalistas do Motorista (NOVO) --- */
+
+.driver-minimal-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* Faz os botões dividirem o espaço na nova div de controle */
+.driver-minimal-controls .btn {
+  flex: 1;
+  margin-top: 0; /* Remove margem superior desnecessária */
+}
+
+/* Garante que o botão Encerrar Sessão fique com o layout padrão de largura total */
+#driver-panel > .btn-danger {
+  margin-top: 20px;
+}
+
+/* Em telas maiores, centraliza os botões */
+@media (min-width: 768px) {
+  .driver-minimal-controls {
+    width: 100%;
+    max-width: 450px; /* Limita largura em telas grandes */
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Small responsive */
+@media (min-width: 768px) {
+  .brand-logo {
+    width: 96px;
+  }
+  .brand-text h1 {
+    font-size: 2.5rem;
+  }
+  .main-content-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+  .main-content-buttons .btn {
+    width: auto;
+    min-width: 200px;
+  }
+}
